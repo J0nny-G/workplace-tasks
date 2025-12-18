@@ -1,6 +1,6 @@
 # Workplace Tasks
 
-Aplicação full-stack para gestão de tarefas em contexto de equipa, com autenticação, autorização por roles e arquitetura separada entre backend e frontend.
+Aplicação full-stack para gestão de tarefas, com autenticação, autorização por roles e arquitetura separada entre backend e frontend.
 
 
 ## Arquitetura Geral
