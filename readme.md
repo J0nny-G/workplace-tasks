@@ -38,30 +38,12 @@ Os endpoints utilizam:
 - Controlo de acessos baseado em roles
 - API estruturada por camadas
 
-## 🛠️ Tecnologias Utilizadas
-
-### Backend
-- ASP.NET Core (.NET 8)
-- Entity Framework Core
-- JWT Authentication
-- Dependency Injection
-
-### Frontend
-- JavaScript
-- SPA (Single Page Application)
-
-### Infraestrutura
-- Docker
-- Docker Compose
-
-
 ## ▶️ Como Executar
 
 ### Pré-requisitos
 - Docker
 - Docker Compose
 
----
 ### Executar com Docker Compose
 - docker-compose up --build
 
