@@ -1,0 +1,64 @@
+<div style="max-width: 980px; margin: 24px auto; font-family: Arial;">
+  <h2>Admin</h2>
+  <p><small>Gerir utilizadores e roles</small></p>
+
+  <p *ngIf="error" style="color:#b00020;">{{ error }}</p>
+  <p *ngIf="loading">A carregar...</p>
+
+  <hr />
+
+  <h3>Criar utilizador</h3>
+  <div style="display:grid; grid-template-columns: 1fr 1fr 200px; gap:12px; align-items:end;">
+    <div>
+      <label>Email</label><br />
+      <input [(ngModel)]="email" style="width:100%; padding:8px;" />
+    </div>
+
+    <div>
+      <label>Password</label><br />
+      <input [(ngModel)]="password" type="password" style="width:100%; padding:8px;" />
+    </div>
+
+    <div>
+      <label>Role</label><br />
+      <select [(ngModel)]="role" style="width:100%; padding:8px;">
+        <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+      </select>
+    </div>
+
+    <div style="grid-column: 1 / -1;">
+      <button (click)="create()" [disabled]="loading" style="padding: 8px 12px;">Criar</button>
+    </div>
+  </div>
+
+  <hr style="margin: 18px 0;" />
+
+  <h3>Utilizadores</h3>
+
+  <table style="width:100%; border-collapse: collapse;">
+    <thead>
+      <tr>
+        <th style="text-align:left; border-bottom:1px solid #ddd; padding:8px;">Email</th>
+        <th style="text-align:left; border-bottom:1px solid #ddd; padding:8px;">UserId</th>
+        <th style="text-align:left; border-bottom:1px solid #ddd; padding:8px;">Role</th>
+        <th style="border-bottom:1px solid #ddd; padding:8px;"></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let u of users">
+        <td style="padding:8px;">{{ u.email }}</td>
+        <td style="padding:8px; font-family: monospace; font-size: 12px;">{{ u.id }}</td>
+        <td style="padding:8px;">
+          <b>{{ u.roles?.[0] || '(sem role)' }}</b>
+        </td>
+        <td style="padding:8px;">
+          <select (change)="changeRole(u, $any($event.target).value)" style="padding:6px;">
+            <option value="" disabled selected>Alterar role...</option>
+            <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+          </select>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

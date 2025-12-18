@@ -1,0 +1,28 @@
+# ---------- BUILD ----------
+FROM node:20-alpine AS build
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci
+
+COPY . .
+RUN npm run build
+
+# ---------- NGINX ----------
+FROM nginx:alpine
+
+# SPA fallback (Angular routes)
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+# Copiar TUDO o que estiver em dist para uma pasta temporária
+COPY --from=build /app/dist /tmp/dist
+
+# Encontrar automaticamente a pasta que contém o index.html e copiar para o nginx html
+RUN set -eux; \
+    INDEX_DIR="$(dirname "$(find /tmp/dist -type f -name index.html | head -n 1)")"; \
+    echo "Angular build index.html em: $INDEX_DIR"; \
+    rm -rf /usr/share/nginx/html/*; \
+    cp -r "$INDEX_DIR"/* /usr/share/nginx/html/; \
+    rm -rf /tmp/dist
+
+EXPOSE 80

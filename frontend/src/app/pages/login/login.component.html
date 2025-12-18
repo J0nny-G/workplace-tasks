@@ -1,0 +1,27 @@
+<div style="max-width: 420px; margin: 48px auto; font-family: Arial;">
+  <h2>Workplace Tasks</h2>
+  <p>Login</p>
+
+  <form (ngSubmit)="submit()">
+    <div style="margin-bottom: 12px;">
+      <label>Email</label><br />
+      <input [(ngModel)]="email" name="email" type="email" style="width: 100%; padding: 8px;" />
+    </div>
+
+    <div style="margin-bottom: 12px;">
+      <label>Password</label><br />
+      <input [(ngModel)]="password" name="password" type="password" style="width: 100%; padding: 8px;" />
+    </div>
+
+    <button type="submit" [disabled]="loading" style="padding: 8px 12px;">
+      {{ loading ? 'A entrar...' : 'Entrar' }}
+    </button>
+
+    <p *ngIf="error" style="color: #b00020; margin-top: 12px;">{{ error }}</p>
+  </form>
+
+  <hr style="margin: 20px 0;" />
+  <small>
+  Para testar: Emails -> admin&#64;example.com / manager&#64;example.com / member&#64;example.com Password -> Password123!
+  </small>
+</div>

@@ -1,0 +1,40 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    container_name: workplace_db
+    environment:
+      POSTGRES_DB: workplace_tasks
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: ./backend/WorkplaceTasks.Api
+    container_name: workplace_api
+    environment:
+      ConnectionStrings__DefaultConnection: Host=db;Port=5432;Database=workplace_tasks;Username=postgres;Password=postgres
+      Jwt__Key: SUPER_SECRET_KEY_12345678901234567890
+      Jwt__Issuer: WorkplaceTasks
+      Jwt__Audience: WorkplaceTasks
+    depends_on:
+      - db
+    ports:
+      - "5210:5210"
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: workplace_frontend
+    depends_on:
+      - api
+    ports:
+      - "4200:80"
+
+volumes:
+  pgdata:

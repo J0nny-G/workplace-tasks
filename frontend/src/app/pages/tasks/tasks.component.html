@@ -1,0 +1,135 @@
+<div style="max-width: 980px; margin: 24px auto; font-family: Arial;">
+  <div style="display:flex; align-items:center; justify-content:space-between;">
+    <div>
+      <h2 style="margin:0;">Workplace Tasks</h2>
+      <small>
+        Role: <b>{{ auth.role }}</b>
+      </small>
+    </div>
+    <button
+    *ngIf="auth.role === 'admin'"
+    (click)="goAdmin()"
+    style="padding: 8px 12px;">
+    Administração
+    </button>
+
+    <button (click)="logout()" style="padding: 8px 12px;">Logout</button>
+  </div>
+
+  <hr style="margin: 16px 0;" />
+
+  <!-- Criar tarefa -->
+  <h3>Criar tarefa</h3>
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+    <div>
+      <label>Título</label><br />
+      <input [(ngModel)]="newTitle" style="width:100%; padding:8px;" />
+    </div>
+
+    <div>
+      <label>Status</label><br />
+      <select [(ngModel)]="newStatus" style="width:100%; padding:8px;">
+        <option value="Pending">Pending</option>
+        <option value="InProgress">InProgress</option>
+        <option value="Done">Done</option>
+      </select>
+    </div>
+
+    <div style="grid-column: 1 / -1;">
+      <label>Descrição</label><br />
+      <textarea [(ngModel)]="newDescription" rows="3" style="width:100%; padding:8px;"></textarea>
+    </div>
+
+    <div>
+      <button (click)="create()" [disabled]="loading" style="padding: 8px 12px;">
+        {{ loading ? 'A guardar...' : 'Criar' }}
+      </button>
+    </div>
+  </div>
+
+  <hr style="margin: 16px 0;" />
+
+  <!-- Lista -->
+  <h3>Lista de tarefas</h3>
+
+    <!-- Filtros -->
+  <div style="display:flex; gap:12px; align-items:end; flex-wrap: wrap;">
+    <div>
+      <label>Status</label><br />
+      <select [(ngModel)]="statusFilter" style="padding: 6px;">
+        <option value="">(Todos)</option>
+        <option value="Pending">Pending</option>
+        <option value="InProgress">InProgress</option>
+        <option value="Done">Done</option>
+      </select>
+    </div>
+
+
+    <button (click)="page=1; load()" style="padding: 8px 12px;">Aplicar</button>
+  </div>
+
+  <p *ngIf="error" style="color:#b00020; margin-top:12px;">{{ error }}</p>
+
+  <br>
+
+  <p *ngIf="loading">A carregar...</p>
+  <p *ngIf="!loading && tasks.length === 0">Sem tarefas.</p>
+
+  <div *ngFor="let t of tasks" style="border: 1px solid #ddd; padding: 12px; margin-bottom: 10px;">
+    <!-- Modo edição -->
+    <div *ngIf="editingId === t.id; else viewMode">
+      <div style="display:grid; grid-template-columns: 1fr 200px; gap:12px;">
+        <div>
+          <label>Título</label><br />
+          <input [(ngModel)]="editTitle" style="width:100%; padding:8px;" />
+        </div>
+
+        <div>
+          <label>Status</label><br />
+          <select [(ngModel)]="editStatus" style="width:100%; padding:8px;">
+            <option value="Pending">Pending</option>
+            <option value="InProgress">InProgress</option>
+            <option value="Done">Done</option>
+          </select>
+        </div>
+
+        <div style="grid-column: 1 / -1;">
+          <label>Descrição</label><br />
+          <textarea [(ngModel)]="editDescription" rows="3" style="width:100%; padding:8px;"></textarea>
+        </div>
+      </div>
+
+      <div style="margin-top: 10px; display:flex; gap:10px;">
+        <button (click)="saveEdit()" [disabled]="loading" style="padding: 6px 10px;">Guardar</button>
+        <button (click)="cancelEdit()" [disabled]="loading" style="padding: 6px 10px;">Cancelar</button>
+      </div>
+    </div>
+
+    <!-- Modo visualização -->
+    <ng-template #viewMode>
+      <div style="display:flex; justify-content:space-between; gap:12px; align-items:flex-start;">
+        <div style="flex: 1;">
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <b>{{ t.title }}</b>
+            <span style="border:1px solid #ccc; padding: 2px 6px; border-radius: 10px;">{{ t.status }}</span>
+          </div>
+
+          <p style="margin: 8px 0 0 0; white-space: pre-wrap;">
+            {{ t.description || '(sem descrição)' }}
+          </p>
+
+          <small style="color:#666;">
+            createdBy: {{ t.createdByUserId }} |
+            createdAt: {{ t.createdAt }} |
+            updatedAt: {{ t.updatedAt }}
+          </small>
+        </div>
+
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button *ngIf="canEdit(t)" (click)="startEdit(t)" style="padding: 6px 10px;">Editar</button>
+          <button *ngIf="canDelete(t)" (click)="remove(t)" style="padding: 6px 10px;">Eliminar</button>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+</div>
